@@ -1,0 +1,504 @@
+{
+  "shot_id": "TAXI-V12-REVIEW-EXAMPLE",
+  "source": {
+    "screenplay_revision": "《一大事因緣》v4.12（前次已審閱）",
+    "scene": "17→18 場外景銜接",
+    "shot_boundary": "下車完成後開始；兩人入屋結束。前段計程車駛入及下車不在此鏡。"
+  },
+  "duration_seconds": 12,
+  "blockout_duration_seconds": 12,
+  "blockout_duration_locked": true,
+  "camera": {
+    "authority": "@Video1",
+    "locked": true,
+    "cuts": 0,
+    "framing": "原始固定外景遠景：木屋左、計程車右後方、人物沿原路徑走向門口。",
+    "blocking_authority": "@Video1",
+    "timing_authority": "@Video1"
+  },
+  "settings": {
+    "model": "seedance_2_5",
+    "mode": "omni_reference",
+    "duration": 12,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "bitrate_mode": "high",
+    "generate_audio": true,
+    "draft": false,
+    "count": 1
+  },
+  "references": [
+    {
+      "alias": "@Image1",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_1",
+      "controls": [
+        "environment",
+        "door_appearance",
+        "light"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image2",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_2",
+      "controls": [
+        "driver_identity",
+        "driver_wardrobe"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image3",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_3",
+      "controls": [
+        "mother_identity",
+        "mother_wardrobe",
+        "mother_props"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image4",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_4",
+      "controls": [
+        "xiucan_identity",
+        "xiucan_wardrobe",
+        "hat_appearance",
+        "beads_appearance"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image5",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_5",
+      "controls": [
+        "taxi_appearance"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Video1",
+      "role": "video",
+      "asset_id": "EXAMPLE_REF_6",
+      "controls": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "excludes": [
+        "conflicting_prop_states",
+        "entry_order"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": "",
+      "duration_seconds": 12
+    }
+  ],
+  "required_entities": [
+    "driver",
+    "xiucan",
+    "mother",
+    "taxi",
+    "car_door",
+    "hut_door",
+    "hat",
+    "beads",
+    "bundle",
+    "clutch"
+  ],
+  "initial_state": {
+    "driver": {
+      "position": "driver_seat"
+    },
+    "xiucan": {
+      "position": "taxi_side",
+      "feet": "planted",
+      "right_hand": "hat",
+      "left_hand": "free"
+    },
+    "mother": {
+      "position": "taxi_side_clear",
+      "left_hand": "bundle",
+      "right_hand": "clutch"
+    },
+    "taxi": {
+      "motion": "parked"
+    },
+    "car_door": {
+      "state": "half_open"
+    },
+    "hut_door": {
+      "state": "closed_latched"
+    },
+    "hat": {
+      "state": "held_right"
+    },
+    "beads": {
+      "holder": "xiucan_left_wrist"
+    },
+    "bundle": {
+      "holder": "mother_left_hand",
+      "state": "tied"
+    },
+    "clutch": {
+      "holder": "mother_right_hand"
+    }
+  },
+  "invariants": {
+    "driver.position": "driver_seat",
+    "taxi.motion": "parked",
+    "beads.holder": "xiucan_left_wrist",
+    "bundle.holder": "mother_left_hand",
+    "bundle.state": "tied",
+    "clutch.holder": "mother_right_hand",
+    "mother.left_hand": "bundle",
+    "mother.right_hand": "clutch"
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0,
+      "end": 1.2,
+      "description": "修參右手拿斗笠、左手關後車門。",
+      "requires": {
+        "mother.position": "taxi_side_clear",
+        "xiucan.right_hand": "hat",
+        "xiucan.left_hand": "free",
+        "car_door.state": "half_open",
+        "hat.state": "held_right"
+      },
+      "sets": {
+        "car_door.state": "closed"
+      }
+    },
+    {
+      "id": "B02",
+      "start": 1.2,
+      "end": 2.5,
+      "description": "後車門闔上後，修參戴穩斗笠並放開右手。",
+      "requires": {
+        "car_door.state": "closed",
+        "hat.state": "held_right",
+        "xiucan.feet": "planted",
+        "xiucan.right_hand": "hat"
+      },
+      "sets": {
+        "hat.state": "worn",
+        "xiucan.right_hand": "free"
+      }
+    },
+    {
+      "id": "B03",
+      "start": 2.5,
+      "end": 7.5,
+      "description": "沿原走位帶母親到門前並停穩，母親自然跟上。",
+      "requires": {
+        "hat.state": "worn",
+        "car_door.state": "closed",
+        "xiucan.position": "taxi_side"
+      },
+      "sets": {
+        "xiucan.position": "hut_door",
+        "xiucan.feet": "planted",
+        "mother.position": "behind_xiucan"
+      }
+    },
+    {
+      "id": "B04",
+      "start": 7.5,
+      "end": 8.6,
+      "description": "雙腳站定且在門前，右手摘帽。",
+      "requires": {
+        "xiucan.position": "hut_door",
+        "xiucan.feet": "planted",
+        "hat.state": "worn",
+        "xiucan.right_hand": "free"
+      },
+      "sets": {
+        "hat.state": "held_right",
+        "xiucan.right_hand": "hat"
+      }
+    },
+    {
+      "id": "B05",
+      "start": 8.6,
+      "end": 9.8,
+      "description": "左手解閂並推開木門，修參側身讓路。",
+      "requires": {
+        "hut_door.state": "closed_latched",
+        "xiucan.left_hand": "free",
+        "xiucan.right_hand": "hat",
+        "xiucan.position": "hut_door",
+        "mother.position": "behind_xiucan"
+      },
+      "sets": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side"
+      }
+    },
+    {
+      "id": "B06",
+      "start": 9.8,
+      "end": 11,
+      "description": "母親攜兩件行李先完整跨過門檻。",
+      "requires": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side",
+        "mother.position": "behind_xiucan"
+      },
+      "sets": {
+        "mother.position": "inside"
+      }
+    },
+    {
+      "id": "B07",
+      "start": 11,
+      "end": 12,
+      "description": "修參持斗笠跟進，司機及車留在原位。",
+      "requires": {
+        "mother.position": "inside",
+        "hat.state": "held_right",
+        "hut_door.state": "open",
+        "xiucan.position": "door_side"
+      },
+      "sets": {
+        "xiucan.position": "inside"
+      }
+    }
+  ],
+  "required_final_state": {
+    "driver.position": "driver_seat",
+    "taxi.motion": "parked",
+    "car_door.state": "closed",
+    "hut_door.state": "open",
+    "hat.state": "held_right",
+    "mother.position": "inside",
+    "xiucan.position": "inside"
+  },
+  "hard_locks": [
+    "12 秒、原固定相機、一鏡到底",
+    "三名人物及一輛車，司機持續坐在駕駛座",
+    "一頂斗笠，先關車門才戴帽，門前站定後才摘帽",
+    "原本關閉的木門完整打開，母親先進、修參跟進",
+    "人物表演各自自然，服裝道具不變"
+  ],
+  "approval": {
+    "status": "review_only",
+    "quote_ref": null,
+    "quoted_credits": null,
+    "billing": null,
+    "approved_fingerprint": null,
+    "approval_evidence": null,
+    "job_id": null
+  },
+  "contract_version": 2,
+  "example_only": true,
+  "guards": [
+    {
+      "id": "HAT_ON_AFTER_CAR_DOOR",
+      "key": "hat.state",
+      "from": "held_right",
+      "to": "worn",
+      "requires": {
+        "car_door.state": "closed",
+        "xiucan.feet": "planted",
+        "xiucan.right_hand": "hat"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "HAT_OFF_AT_DOOR",
+      "key": "hat.state",
+      "from": "worn",
+      "to": "held_right",
+      "requires": {
+        "xiucan.position": "hut_door",
+        "xiucan.feet": "planted",
+        "xiucan.right_hand": "free"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "CAR_DOOR_CLOSE",
+      "key": "car_door.state",
+      "from": "half_open",
+      "to": "closed",
+      "requires": {
+        "mother.position": "taxi_side_clear",
+        "xiucan.left_hand": "free",
+        "hat.state": "held_right"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "HUT_OPEN_AFTER_HAT_OFF",
+      "key": "hut_door.state",
+      "from": "closed_latched",
+      "to": "open",
+      "requires": {
+        "xiucan.position": "hut_door",
+        "xiucan.left_hand": "free",
+        "hat.state": "held_right",
+        "xiucan.feet": "planted"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "MOTHER_ENTRY_AFTER_DOOR",
+      "key": "mother.position",
+      "from": "behind_xiucan",
+      "to": "inside",
+      "requires": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "XIUCAN_ENTRY_AFTER_MOTHER",
+      "key": "xiucan.position",
+      "from": "door_side",
+      "to": "inside",
+      "requires": {
+        "hut_door.state": "open",
+        "mother.position": "inside",
+        "hat.state": "held_right"
+      },
+      "occurrences": 1
+    }
+  ],
+  "state_rules": [
+    {
+      "id": "HAT_HELD",
+      "when": {
+        "hat.state": "held_right"
+      },
+      "must": {
+        "xiucan.right_hand": "hat"
+      }
+    },
+    {
+      "id": "HAT_WORN",
+      "when": {
+        "hat.state": "worn"
+      },
+      "must": {
+        "xiucan.right_hand": "free"
+      }
+    },
+    {
+      "id": "MOTHER_INSIDE",
+      "when": {
+        "mother.position": "inside"
+      },
+      "must": {
+        "hut_door.state": "open"
+      }
+    }
+  ],
+  "bridge": {
+    "incoming": {
+      "driver.position": "driver_seat",
+      "hat.state": "held_right",
+      "taxi.motion": "parked"
+    },
+    "outgoing": {
+      "mother.position": "inside",
+      "xiucan.position": "inside",
+      "hat.state": "held_right",
+      "bundle.state": "tied",
+      "driver.position": "driver_seat"
+    }
+  },
+  "risks": [
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "門閂、鉸鏈及向內開的實際可行性未經 3D 或試演確認。",
+      "evidence": ""
+    },
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "原始 blockout 僅走位；新增關車門、戴帽、7.5 秒抵達、摘帽及雙人進門的時間尚未經實際修正代理驗證。",
+      "evidence": ""
+    },
+    {
+      "severity": "noncritical",
+      "status": "open",
+      "description": "原鏡位的司機可辨識度取決於車窗、光線與遮擋，須檢查實際構圖及成片。",
+      "evidence": ""
+    }
+  ],
+  "prompt": "1963年6月花蓮佳民村，日景。一個連續固定遠景，兩人從已停妥的計程車旁走到木屋。@Video1 是原始 12 秒 blockout，主控鏡位、構圖、時間及動線；@Image1 為新木屋及關閉木門外觀，@Image2 為司機，@Image3 為母親服裝與道具，@Image4 為修參及斗笠、念珠，@Image5 為黑色計程車。保持原取景、人物尺度及光線。第一格車已停妥，司機在駕駛座，後車門半開；修參右手拿帽、左腕掛念珠，母親已站在安全位置、左手包袱右手拿包，平靜望著熟悉木屋。木門關閉。0–1.2秒修參左手關車門；1.2–2.5秒站定戴帽；2.5–7.5秒沿原路帶路，步頻略快而沉穩，母親步態端莊獨立；7.5–8.6秒抵達門前站穩後右手摘帽；8.6–9.8秒左手實際解閂開同一扇木門並側身讓路；9.8–11秒母親先跨過門檻；11–12秒修參持帽跟進。車門保持關妥，司機全程留在座位，木門最後開著。服裝、行李、念珠、斗笠持續一致。自然日光與克制表演，環境音、真實腳步、門聲，無對白及音樂。",
+  "destination": {
+    "account": "",
+    "workspace": "",
+    "folder": ""
+  },
+  "review": {
+    "source": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "reference_identity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "camera_and_blocking": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "action_feasibility": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "prompt_consistency": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "live_schema": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "cross_shot_continuity": {
+      "status": "pending",
+      "evidence": ""
+    }
+  }
+}

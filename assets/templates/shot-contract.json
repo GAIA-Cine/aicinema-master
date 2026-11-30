@@ -1,0 +1,139 @@
+{
+  "contract_version": 4,
+  "shot_id": "REPLACE_ME_UNAPPROVED_PLAN",
+  "example_only": true,
+  "source": {
+    "screenplay_revision": "REPLACE_ME",
+    "scene": "REPLACE_ME",
+    "shot_boundary": "REPLACE_ME"
+  },
+  "duration_seconds": null,
+  "blockout_duration_seconds": null,
+  "blockout_duration_locked": false,
+  "camera": {
+    "authority": null,
+    "blocking_authority": null,
+    "timing_authority": null,
+    "locked": null,
+    "cuts": null,
+    "framing": "REPLACE_ME"
+  },
+  "settings": {
+    "model": null,
+    "mode": null,
+    "duration": null,
+    "resolution": null,
+    "aspect_ratio": null,
+    "bitrate_mode": null,
+    "generate_audio": null,
+    "count": 1
+  },
+  "references": [],
+  "required_entities": [],
+  "initial_state": {},
+  "invariants": {},
+  "state_rules": [],
+  "guards": [],
+  "beats": [],
+  "required_final_state": {},
+  "bridge": {
+    "incoming": {},
+    "outgoing": {}
+  },
+  "hard_locks": [
+    "REPLACE_ME"
+  ],
+  "risks": [
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "REPLACE_ME：列出尚未驗證的重大缺口",
+      "evidence": ""
+    }
+  ],
+  "prompt": "REPLACE_ME：依當前鏡頭填寫；沒有預設人物、相機、模型、片長或輸出規格。",
+  "destination": {
+    "account": "",
+    "account_id": "",
+    "workspace": "",
+    "folder": ""
+  },
+  "review": {
+    "source": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "reference_identity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "camera_and_blocking": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "action_feasibility": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "prompt_consistency": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "live_schema": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "cross_shot_continuity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "behavior_realism": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "spatial_integrity": {
+      "status": "pending",
+      "evidence": ""
+    }
+  },
+  "preflight": {
+    "mode": null,
+    "baseline_sha256": null,
+    "coverage": [
+      {
+        "hard_lock": "REPLACE_ME",
+        "status": "unverified",
+        "remediation": "",
+        "evidence": []
+      }
+    ]
+  },
+  "approval": {
+    "status": "review_only",
+    "quote_ref": null,
+    "quoted_credits": null,
+    "billing": null,
+    "approved_fingerprint": null,
+    "approval_evidence": null,
+    "job_id": null
+  },
+  "behavior": {
+    "entity_kinds": {},
+    "cast": [],
+    "actions": [],
+    "reversal_keys": [],
+    "reversal_reviews": [],
+    "introduced_props": []
+  },
+  "spatial": {
+    "anchors": [],
+    "occupancies": [],
+    "supports": [],
+    "vehicle_reviews": [],
+    "object_identities": []
+  },
+  "timing": {
+    "basis": "",
+    "actions": []
+  }
+}

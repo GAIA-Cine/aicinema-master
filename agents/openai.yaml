@@ -1,0 +1,13 @@
+interface:
+  display_name: AICinema Master｜Seedance 電影工作台
+  short_description: 依作品調整深度，以導演判斷完成編劇、表演、圖解、Seedance 生成與驗收
+  default_prompt: 使用 $aicinema-master，依我的鏡頭目的選擇合適的演法、攝影與製作方法，先解決真正的時間或素材衝突，再給精簡可用的繁中成果。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

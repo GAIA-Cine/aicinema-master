@@ -1,0 +1,836 @@
+{
+  "shot_id": "taxi-v14-teaching",
+  "source": {
+    "screenplay_revision": "《一大事因緣》v4.12（前次已審閱）",
+    "scene": "17→18 場外景銜接",
+    "shot_boundary": "下車完成後開始；兩人入屋結束。前段計程車駛入及下車不在此鏡。",
+    "director_revision": "V13：使用者明確要求短距離不再戴／摘斗笠；一路手持，司機喝一口茶後目送兩人入屋。原戴／摘帽要求作廢。"
+  },
+  "duration_seconds": 12,
+  "blockout_duration_seconds": 12,
+  "blockout_duration_locked": true,
+  "camera": {
+    "authority": "@Video1",
+    "locked": true,
+    "cuts": 0,
+    "framing": "原始固定外景遠景：木屋左、計程車右後方、人物沿原路徑走向門口。",
+    "blocking_authority": "@Video1",
+    "timing_authority": "@Video1"
+  },
+  "settings": {
+    "model": "seedance_2_0",
+    "mode": "std",
+    "duration": 12,
+    "resolution": "1080p",
+    "aspect_ratio": "16:9",
+    "bitrate_mode": "high",
+    "generate_audio": true,
+    "count": 1
+  },
+  "references": [
+    {
+      "alias": "@Image1",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_1",
+      "controls": [
+        "environment",
+        "door_appearance",
+        "light",
+        "road_surface"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image2",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_2",
+      "controls": [
+        "driver_identity",
+        "driver_wardrobe"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image3",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_3",
+      "controls": [
+        "mother_identity",
+        "mother_wardrobe",
+        "mother_props"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image4",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_4",
+      "controls": [
+        "xiucan_identity",
+        "xiucan_wardrobe",
+        "hat_appearance",
+        "beads_appearance"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Image5",
+      "role": "image",
+      "asset_id": "EXAMPLE_REF_5",
+      "controls": [
+        "taxi_appearance",
+        "vehicle_cabin_layout",
+        "seat_control_relation"
+      ],
+      "excludes": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": ""
+    },
+    {
+      "alias": "@Video1",
+      "role": "video",
+      "asset_id": "EXAMPLE_REF_6",
+      "controls": [
+        "camera",
+        "blocking",
+        "duration"
+      ],
+      "excludes": [
+        "conflicting_prop_states",
+        "entry_order"
+      ],
+      "confirmed": false,
+      "confirmation_evidence": "",
+      "duration_seconds": 12
+    }
+  ],
+  "required_entities": [
+    "driver",
+    "xiucan",
+    "mother",
+    "taxi",
+    "car_door",
+    "hut_door",
+    "hat",
+    "beads",
+    "bundle",
+    "clutch",
+    "tea"
+  ],
+  "initial_state": {
+    "driver": {
+      "position": "driver_seat",
+      "right_hand": "free",
+      "attention": "road",
+      "activity": "waiting"
+    },
+    "xiucan": {
+      "position": "taxi_side",
+      "feet": "planted",
+      "right_hand": "hat",
+      "left_hand": "free"
+    },
+    "mother": {
+      "position": "taxi_side_clear",
+      "left_hand": "bundle",
+      "right_hand": "clutch"
+    },
+    "taxi": {
+      "motion": "parked",
+      "front_passenger_occupant": null,
+      "front_left_tire": "road",
+      "front_right_tire": "road",
+      "rear_left_tire": "road",
+      "rear_right_tire": "road"
+    },
+    "car_door": {
+      "state": "half_open"
+    },
+    "hut_door": {
+      "state": "closed_latched"
+    },
+    "hat": {
+      "state": "held_right"
+    },
+    "beads": {
+      "holder": "xiucan_left_wrist"
+    },
+    "bundle": {
+      "holder": "mother_left_hand",
+      "state": "tied"
+    },
+    "clutch": {
+      "holder": "mother_right_hand"
+    },
+    "tea": {
+      "holder": "vehicle_rest",
+      "state": "open",
+      "amount": "available"
+    }
+  },
+  "invariants": {
+    "driver.position": "driver_seat",
+    "taxi.motion": "parked",
+    "beads.holder": "xiucan_left_wrist",
+    "bundle.holder": "mother_left_hand",
+    "bundle.state": "tied",
+    "clutch.holder": "mother_right_hand",
+    "mother.left_hand": "bundle",
+    "mother.right_hand": "clutch",
+    "hat.state": "held_right",
+    "xiucan.right_hand": "hat",
+    "tea.state": "open"
+  },
+  "beats": [
+    {
+      "id": "B01",
+      "start": 0,
+      "end": 1.5,
+      "description": "修參左手關車門；右手持帽。",
+      "requires": {
+        "mother.position": "taxi_side_clear",
+        "xiucan.left_hand": "free",
+        "car_door.state": "half_open",
+        "hat.state": "held_right"
+      },
+      "sets": {
+        "car_door.state": "closed"
+      }
+    },
+    {
+      "id": "B02",
+      "start": 1.5,
+      "end": 3.5,
+      "description": "兩人開始沿路走；司機伸手拿茶。",
+      "requires": {
+        "car_door.state": "closed",
+        "hat.state": "held_right",
+        "driver.right_hand": "free",
+        "tea.holder": "vehicle_rest"
+      },
+      "sets": {
+        "tea.holder": "driver_right_hand",
+        "driver.right_hand": "tea",
+        "driver.activity": "drinking"
+      }
+    },
+    {
+      "id": "B03",
+      "start": 3.5,
+      "end": 5,
+      "description": "母女續走，司機喝一口。",
+      "requires": {
+        "tea.holder": "driver_right_hand",
+        "driver.activity": "drinking"
+      },
+      "sets": {
+        "tea.amount": "sipped"
+      }
+    },
+    {
+      "id": "B04",
+      "start": 5,
+      "end": 6.5,
+      "description": "母女續走；司機放回茶，開始注意木屋。",
+      "requires": {
+        "tea.holder": "driver_right_hand",
+        "tea.amount": "sipped"
+      },
+      "sets": {
+        "tea.holder": "vehicle_rest",
+        "driver.right_hand": "free",
+        "driver.activity": "watching",
+        "driver.attention": "hut"
+      }
+    },
+    {
+      "id": "B05",
+      "start": 6.5,
+      "end": 8,
+      "description": "兩人沿原路走到門前；修參停穩。",
+      "requires": {
+        "hat.state": "held_right",
+        "car_door.state": "closed",
+        "xiucan.position": "taxi_side"
+      },
+      "sets": {
+        "xiucan.position": "hut_door",
+        "xiucan.feet": "planted",
+        "mother.position": "behind_xiucan"
+      }
+    },
+    {
+      "id": "B06",
+      "start": 8,
+      "end": 9.5,
+      "description": "修參左手解閂開門，側身讓路。",
+      "requires": {
+        "hut_door.state": "closed_latched",
+        "xiucan.left_hand": "free",
+        "xiucan.position": "hut_door",
+        "xiucan.feet": "planted",
+        "hat.state": "held_right"
+      },
+      "sets": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side"
+      }
+    },
+    {
+      "id": "B07",
+      "start": 9.5,
+      "end": 10.8,
+      "description": "母親先入屋；司機視線跟隨。",
+      "requires": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side",
+        "mother.position": "behind_xiucan",
+        "driver.attention": "hut"
+      },
+      "sets": {
+        "mother.position": "inside"
+      }
+    },
+    {
+      "id": "B08",
+      "start": 10.8,
+      "end": 12,
+      "description": "修參持帽跟進；司機目送。",
+      "requires": {
+        "mother.position": "inside",
+        "hat.state": "held_right",
+        "hut_door.state": "open",
+        "xiucan.position": "door_side",
+        "driver.attention": "hut"
+      },
+      "sets": {
+        "xiucan.position": "inside"
+      }
+    }
+  ],
+  "required_final_state": {
+    "driver.position": "driver_seat",
+    "taxi.motion": "parked",
+    "car_door.state": "closed",
+    "hut_door.state": "open",
+    "hat.state": "held_right",
+    "mother.position": "inside",
+    "xiucan.position": "inside",
+    "tea.holder": "vehicle_rest",
+    "tea.amount": "sipped",
+    "driver.attention": "hut",
+    "driver.activity": "watching"
+  },
+  "hard_locks": [
+    "12 秒、原固定相機、一鏡到底",
+    "三名人物及一輛車，司機持續坐在駕駛座",
+    "一頂斗笠全程右手持有，不戴帽、不摘帽；念珠留左腕。",
+    "原本關閉的木門完整打開，母親先進、修參跟進",
+    "人物表演各自自然，服裝道具不變",
+    "司機停車後喝一口茶，放回原處再目送母親與修參進屋；不改相機。",
+    "駕駛位與方向盤對齊，近側副駕空著；正常遮擋優先於露臉。",
+    "四個輪胎全程在道路硬地上，車身平行道路。"
+  ],
+  "approval": {
+    "status": "review_only",
+    "quote_ref": null,
+    "quoted_credits": null,
+    "billing": null,
+    "approved_fingerprint": null,
+    "approval_evidence": null,
+    "job_id": null
+  },
+  "contract_version": 4,
+  "example_only": true,
+  "guards": [
+    {
+      "id": "CAR_DOOR_CLOSE",
+      "key": "car_door.state",
+      "from": "half_open",
+      "to": "closed",
+      "requires": {
+        "mother.position": "taxi_side_clear",
+        "xiucan.left_hand": "free",
+        "hat.state": "held_right"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "HUT_OPEN_WHILE_HAT_HELD",
+      "key": "hut_door.state",
+      "from": "closed_latched",
+      "to": "open",
+      "requires": {
+        "xiucan.position": "hut_door",
+        "xiucan.left_hand": "free",
+        "hat.state": "held_right",
+        "xiucan.feet": "planted"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "MOTHER_ENTRY_AFTER_DOOR",
+      "key": "mother.position",
+      "from": "behind_xiucan",
+      "to": "inside",
+      "requires": {
+        "hut_door.state": "open",
+        "xiucan.position": "door_side"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "XIUCAN_ENTRY_AFTER_MOTHER",
+      "key": "xiucan.position",
+      "from": "door_side",
+      "to": "inside",
+      "requires": {
+        "hut_door.state": "open",
+        "mother.position": "inside",
+        "hat.state": "held_right"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "TEA_PICKUP",
+      "key": "tea.holder",
+      "from": "vehicle_rest",
+      "to": "driver_right_hand",
+      "requires": {
+        "car_door.state": "closed",
+        "taxi.motion": "parked",
+        "driver.right_hand": "free"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "TEA_SIP",
+      "key": "tea.amount",
+      "from": "available",
+      "to": "sipped",
+      "requires": {
+        "tea.holder": "driver_right_hand",
+        "driver.right_hand": "tea"
+      },
+      "occurrences": 1
+    },
+    {
+      "id": "TEA_RETURN",
+      "key": "tea.holder",
+      "from": "driver_right_hand",
+      "to": "vehicle_rest",
+      "requires": {
+        "tea.amount": "sipped",
+        "driver.right_hand": "tea"
+      },
+      "occurrences": 1
+    }
+  ],
+  "state_rules": [
+    {
+      "id": "HAT_HELD",
+      "when": {
+        "hat.state": "held_right"
+      },
+      "must": {
+        "xiucan.right_hand": "hat"
+      }
+    },
+    {
+      "id": "MOTHER_INSIDE",
+      "when": {
+        "mother.position": "inside"
+      },
+      "must": {
+        "hut_door.state": "open"
+      }
+    },
+    {
+      "id": "TEA_HELD",
+      "when": {
+        "tea.holder": "driver_right_hand"
+      },
+      "must": {
+        "driver.right_hand": "tea"
+      }
+    },
+    {
+      "id": "TEA_REST",
+      "when": {
+        "tea.holder": "vehicle_rest"
+      },
+      "must": {
+        "driver.right_hand": "free"
+      }
+    }
+  ],
+  "bridge": {
+    "incoming": {
+      "driver.position": "driver_seat",
+      "hat.state": "held_right",
+      "taxi.motion": "parked"
+    },
+    "outgoing": {
+      "mother.position": "inside",
+      "xiucan.position": "inside",
+      "hat.state": "held_right",
+      "bundle.state": "tied",
+      "driver.position": "driver_seat",
+      "tea.holder": "vehicle_rest",
+      "driver.attention": "hut"
+    }
+  },
+  "risks": [
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "門閂、鉸鏈及向內開的實際可行性未經 3D 或試演確認。",
+      "evidence": ""
+    },
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "原始 blockout 只有走位；新增關車門、開木門、背景茶動作、進門節拍尚未由完整代理或真人試演驗證。時間窗為提案。",
+      "evidence": ""
+    },
+    {
+      "severity": "noncritical",
+      "status": "open",
+      "description": "原鏡位的司機可辨識度取決於車窗、光線與遮擋，須檢查實際構圖及成片。",
+      "evidence": ""
+    },
+    {
+      "severity": "noncritical",
+      "status": "open",
+      "description": "1963年台灣商售罐裝茶未經查證；採無現代標誌的已開口素面金屬飲茶容器之暫定造型，尚待史料／美術核定。",
+      "evidence": ""
+    },
+    {
+      "severity": "critical",
+      "status": "open",
+      "description": "場景圖道路需與原始3D代理車位對準，原代理未包含座椅與真實輪胎接觸；需建立精細的道路／車位及車內占用代理或經批准的空間參考，僅提示詞不能保證修正。",
+      "evidence": ""
+    }
+  ],
+  "prompt": "【鏡頭任務與參考】\n1963年6月，花蓮佳民村，日景。修參師帶母親從停妥的計程車走進小木屋。12秒、單一固定遠景、真實速度。@Video1 是原始12秒blockout，主控相機位置、視角、透視、人物大小、道路與屋的位置、動線及節奏；保持原始取景及留白。@Image1 定義木屋、關閉的直木板門、窗、草地、山景與日光。@Image2 是司機，@Image3 是母親王沈月桂及服裝、眼鏡、左手布包袱、右手黑手拿包，@Image4 是修參師及深色僧服、斗笠、念珠、布鞋。@Image5 定義黑色計程車的車身及內裝，尤其下方右側車廂特寫的真實座位、方向盤與儀表板關係。人物圖只控制外貌，不控制初始姿勢或帽子狀態。\n\n【首格：空間拓撲】\n木屋在左、計程車在右後方。@Image1 木屋右後方那條連續的淺色硬質道路是車輛支撐面，與通往木屋的窄小徑相接。計程車車頭朝畫面右方、車身平行道路，原地停在道路上；四個輪胎都落在同一條硬質路面、車輪接地，草地位於道路與木屋間的兩側，不在車輪下。道路在車輪下延伸，不能變成車後方的另一條道路。從相機到遠方的空間關係是木屋前地面／小徑、道路上的計程車、道路後草叢與山景。保留@Video1的構圖和人物比例，把場景圖的道路對準原車位；不得為了顯露人物而把車移到草地。\n依@Image5車廂特寫：本鏡位從靠鏡頭一側的前排副駕窗看向車內，近側前座完全空著；方向盤與儀表板位於遠側駕駛位。司機坐在遠側、正對方向盤，髖部在駕駛座椅面、上半身在方向盤後，車頭與方向盤方向一致。司機的頭肩可從前側車窗自然辨識，空副駕、車窗框與車體正常遮擋身體；允許司機只部分可見，不能為了露臉把人移到副駕、交換座位或改方向盤位置。司機全程只坐在這個駕駛位。近鏡頭側後車門半開，前車門關閉。兩名乘客已下車並站在道路邊，母親離開後車門轉動範圍。修參右手持斗笠、頭上無帽，念珠套左腕。母親面向熟悉木屋。木屋直木板門完整關閉，門閂、門扇、門框清楚。司機駕駛位附近原有一個已開口、素面小金屬茶容器，放在可及穩定處，無現代商標或拉環。\n\n【主戲：連續動作】\n0–1.5秒：修參確認母親站穩，以左手握近側後車門邊緣，沿鉸鏈推至扣合才放手；右手始終持帽。母親安靜望向木屋。\n1.5–8秒左右：修參從路邊直接沿@Video1的動線，轉入通往木屋的小徑帶母親前行。修參不戴帽、不摘帽，右手自然持同一頂斗笠於腿側，左腕念珠不變。她清瘦有威儀，稍急切但不奔走，重心自然、步頻輕快、肩膀放鬆、衣襬有重量。母親47歲，端莊自持，以自己的穩定步幅跟隨，平靜望著早已熟悉的木屋，兩件行李隨重量微擺；無驚奇表情或多餘停頓。腳底依實際道路、小徑接地，不踩進無路的草叢。\n8–約9.5秒：修參在伸手可及木門閂的位置站穩，用左手解閂、施力推開同一扇關閉的木板門；門沿鉸鏈真實轉動，露出屋內陰影，側身讓出入口。右手仍持斗笠。\n約9.5–12秒：母親先跨門檻，布包袱及手拿包隨身通過。修參確認母親及行李通過才持帽跟進。片尾兩人進屋，木門保持開啟；計程車原地停在道路上，後車門關妥，近側副駕空著，司機仍在遠側方向盤後。\n\n【司機的並行生活動作】\n後車門關上、母女步行時，司機在遠側駕駛座自然取起原本放在駕駛位附近的素面茶容器，喝一小口、吞嚥、放回原處，接著轉動眼神與頭部少許，透過車窗安靜目送兩人先後進屋。右手與茶容器接觸自然，軀幹始終在方向盤後、不橫跨空副駕、不靠向近側窗口，不為展示喝茶而轉動攝影機。背景動作幅度小，與主戲並行，不延長片長。\n\n【攝影與聲音】\n維持@Video1固定遠景、固定焦距、透視、比例與深景深。自然日光、寫實舊木材與車漆、車窗自然反光及遮擋；正常運動模糊、衣料慣性與真實接觸。只三人、一輛車、一頂斗笠、一個茶容器。自然風聲、一次車門扣合、腳步、門閂及木門聲；無對白、音樂、字幕。",
+  "destination": {
+    "account": "",
+    "workspace": "",
+    "folder": ""
+  },
+  "review": {
+    "source": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "reference_identity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "camera_and_blocking": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "action_feasibility": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "prompt_consistency": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "live_schema": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "cross_shot_continuity": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "behavior_realism": {
+      "status": "pending",
+      "evidence": ""
+    },
+    "spatial_integrity": {
+      "status": "pending",
+      "evidence": "已檢視V13及參考圖，但未取得含四輪接觸、座艙代理的修正版預演；不寫pass。"
+    }
+  },
+  "behavior": {
+    "entity_kinds": {
+      "driver": "actor",
+      "xiucan": "actor",
+      "mother": "actor",
+      "taxi": "vehicle",
+      "car_door": "prop",
+      "hut_door": "prop",
+      "hat": "prop",
+      "beads": "prop",
+      "bundle": "prop",
+      "clutch": "prop",
+      "tea": "prop"
+    },
+    "cast": [
+      {
+        "entity": "xiucan",
+        "role": "foreground",
+        "objective": "帶母親入屋",
+        "attention": "路徑及母親、木門",
+        "baseline": "右手持帽直接帶路",
+        "rationale": "短路程無必要戴帽；用空出的左手操作門"
+      },
+      {
+        "entity": "mother",
+        "role": "foreground",
+        "objective": "跟修參進熟悉木屋",
+        "attention": "木屋入口",
+        "baseline": "穩重跟隨，兩手持行李",
+        "rationale": "已來過，無陌生地點的好奇反應"
+      },
+      {
+        "entity": "driver",
+        "role": "background",
+        "objective": "等待乘客，喝茶解渴",
+        "attention": "前方、茶容器、入屋方向",
+        "baseline": "留在停妥車內自然等待",
+        "rationale": "一口茶後目送，主戲期間並行，無需特寫"
+      }
+    ],
+    "actions": [
+      {
+        "beat_id": "B01",
+        "entity": "xiucan",
+        "action": "關車門",
+        "purpose": "practical",
+        "trigger": "母親離開門弧",
+        "rationale": "關妥後方能放心離開",
+        "alternative": "右手持帽，左手關門，不換手"
+      },
+      {
+        "beat_id": "B02",
+        "entity": "xiucan",
+        "action": "持帽直接起步帶路",
+        "purpose": "relational",
+        "trigger": "後車門扣合",
+        "rationale": "短路程持帽比戴後摘下更合理",
+        "alternative": "不戴帽"
+      },
+      {
+        "beat_id": "B02",
+        "entity": "mother",
+        "action": "跟隨修參",
+        "purpose": "relational",
+        "trigger": "修參起步",
+        "rationale": "熟悉地點，保持自己的步頻",
+        "alternative": "不需停下四處張望"
+      },
+      {
+        "beat_id": "B02",
+        "entity": "driver",
+        "action": "取茶",
+        "purpose": "practical",
+        "trigger": "車停妥乘客離開",
+        "rationale": "安靜等待期間喝一口茶",
+        "alternative": "可靜候；本次導演指定取茶"
+      },
+      {
+        "beat_id": "B03",
+        "entity": "driver",
+        "action": "喝一口茶",
+        "purpose": "practical",
+        "trigger": "茶容器已拿在手中",
+        "rationale": "日常解渴，不反覆表演",
+        "alternative": "一次即可"
+      },
+      {
+        "beat_id": "B04",
+        "entity": "driver",
+        "action": "放回茶，視線移向木屋",
+        "purpose": "observation",
+        "trigger": "飲用完成、乘客朝門口前進",
+        "rationale": "空出手並留意乘客去向",
+        "alternative": "不探頭或下車"
+      },
+      {
+        "beat_id": "B05",
+        "entity": "xiucan",
+        "action": "到門前停穩",
+        "purpose": "practical",
+        "trigger": "抵達可及門閂位置",
+        "rationale": "實際需要操作木門",
+        "alternative": "不增加摘帽"
+      },
+      {
+        "beat_id": "B06",
+        "entity": "xiucan",
+        "action": "解閂開門讓位",
+        "purpose": "relational",
+        "trigger": "抵達關閉木門",
+        "rationale": "敬重母親與實際進屋需要",
+        "alternative": "左手操作，右手持帽"
+      },
+      {
+        "beat_id": "B07",
+        "entity": "mother",
+        "action": "先跨過門檻",
+        "purpose": "narrative",
+        "trigger": "門已開，修參已讓位",
+        "rationale": "遵循已批准的母親先入屋",
+        "alternative": "不搶先開門"
+      },
+      {
+        "beat_id": "B08",
+        "entity": "xiucan",
+        "action": "母親通過後跟進",
+        "purpose": "relational",
+        "trigger": "母親及行李已進屋",
+        "rationale": "禮讓完成後進屋",
+        "alternative": "不多做停頓"
+      }
+    ],
+    "reversal_keys": [],
+    "reversal_reviews": [
+      {
+        "key": "tea.holder",
+        "first_beat": "B02",
+        "return_beat": "B04",
+        "decision": "justified",
+        "purpose": "practical",
+        "trigger": "飲用完成",
+        "rationale": "取用以解渴，放回以空出手與目送；與主要走位並行",
+        "alternative": "不喝茶直接等待；導演本次指定喝茶以補生活感",
+        "evidence": "使用者最新明確指示：司機喝一口茶後看兩人入屋（教學例）"
+      }
+    ],
+    "introduced_props": [
+      {
+        "entity": "tea",
+        "status": "unverified",
+        "basis": "導演要求喝茶；商售罐裝茶年代未查證，暫用素面已開口金屬飲茶容器，不聲稱史實",
+        "initial_access": "駕駛座旁穩定、近手可及位置"
+      }
+    ]
+  },
+  "spatial": {
+    "anchors": [
+      {
+        "id": "driver_seat",
+        "kind": "seat",
+        "owner": "taxi",
+        "frame": "entity_local",
+        "source": "@Image5",
+        "evidence": "車輛設定圖右下內裝特寫：方向盤遠側，從近側空前座看進去；司機坐在方向盤後。"
+      },
+      {
+        "id": "front_passenger_seat",
+        "kind": "seat",
+        "owner": "taxi",
+        "frame": "entity_local",
+        "source": "@Image5",
+        "evidence": "同一內裝特寫，近側空座是副駕，不與方向盤對齊。"
+      },
+      {
+        "id": "steering_wheel",
+        "kind": "control",
+        "owner": "taxi",
+        "frame": "entity_local",
+        "source": "@Image5",
+        "control_for": "driver_seat",
+        "evidence": "同一內裝圖方向盤與儀表板遠側位置。"
+      },
+      {
+        "id": "road",
+        "kind": "surface",
+        "owner": "world",
+        "frame": "world",
+        "source": "@Image1",
+        "evidence": "木屋右後方連續淺色道路；與原始blockout車位對準；車輪投影尚待具接觸點的3D預演。"
+      },
+      {
+        "id": "grass",
+        "kind": "surface",
+        "owner": "world",
+        "frame": "world",
+        "source": "@Image1",
+        "evidence": "道路以外草叢，不是此鏡頭的車輪支撐面。"
+      },
+      {
+        "id": "footpath",
+        "kind": "surface",
+        "owner": "world",
+        "frame": "world",
+        "source": "@Image1",
+        "evidence": "連接道路與木屋門前的窄小徑。"
+      }
+    ],
+    "occupancies": [
+      {
+        "actor": "driver",
+        "vehicle": "taxi",
+        "seat_key": "driver.position",
+        "seat": "driver_seat",
+        "control": "steering_wheel",
+        "vacant": [
+          {
+            "seat": "front_passenger_seat",
+            "occupant_key": "taxi.front_passenger_occupant"
+          }
+        ],
+        "when": {},
+        "evidence": "車輛內裝圖提供遠側駕駛位與近側空副駕的關係；首尾及各節拍保持，不為可見度交換。"
+      }
+    ],
+    "supports": [
+      {
+        "entity": "taxi",
+        "contact_keys": [
+          "taxi.front_left_tire",
+          "taxi.front_right_tire",
+          "taxi.rear_left_tire",
+          "taxi.rear_right_tire"
+        ],
+        "allowed_surfaces": [
+          "road"
+        ],
+        "when": {},
+        "evidence": "所有四個輪胎在連續道路硬地上；既有blockout無精細輪胎，需實際代理確認。"
+      }
+    ],
+    "vehicle_reviews": [
+      {
+        "entity": "taxi",
+        "occupancy": "bound",
+        "support": "bound",
+        "evidence": "V13 0.4／3.5／6.5／10.5秒抽幀顯示車停於草地且司機靠近側前窗；比較@Image5內裝及@Video1首格修正。"
+      }
+    ]
+  }
+}
