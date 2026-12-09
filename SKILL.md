@@ -55,7 +55,7 @@ description: >-
 | 景別、運鏡、可讀性、光色、聲音 | [電影語言](references/film-language.md) |
 | 素材權限、視角衝突、物件與空間 | [參考與空間](references/references-and-spatial.md) |
 | 說明圖、技術分鏡、前後對照 | [圖解方法](references/visual-explanation.md)；製圖時讀[格式](references/visual-board-format.md) |
-| 寫 prompt、改既有影片、切換模型 | [編譯](references/prompt-compiler.md)＋所選模型的適配：[Seedance](references/seedance-higgsfield.md)／[Happy Wan](references/happywan-higgsfield.md) |
+| 寫 prompt、改既有影片、切換模型 | Seedance：[編譯](references/prompt-compiler.md)＋[適配](references/seedance-higgsfield.md)；Happy Wan：`feis-happywan-prompt` skill＋[Higgsfield 差異](references/happywan-higgsfield.md) |
 | 報價、送出、看片、失敗處理 | [執行與驗收](references/execution-and-qc.md) |
 | 確需結構化狀態／請求檢查 | [合約與 CLI](references/contract-format.md) |
 | 方法依據與限制 | [來源](references/sources.md) |

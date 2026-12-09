@@ -34,27 +34,16 @@ Open API 的 Edit 頁寫 duration「只收 -1」，CLI 卻拒絕 -1；兩介面�
 
 **合約與送出**：`validate_shot.py` 只驗 happy_wan／happy_wan_prime 的 generate，settings 只收 model、mode、duration、resolution、aspect_ratio、generate_audio、count。驗證器輸出的請求是工具 wrapper 格式（medias 角色＋count），與 Seedance 相同。改用 CLI 送出時需轉換：start_image→`--start-image`、end_image→`--end-image`、image→`--image-references`、video→`--video-references`、audio→`--audio-references`，順序不變，並去掉 count（CLI 不收）。PASS 不涵蓋這步轉換；送出前用同一組參數跑 `higgsfield generate cost`，確認被接受且報價相符。edit、extend 依下文人工核對。
 
-## Prompt 寫法：與 Seedance 的差異
+## Prompt 寫法：交給 feis-happywan-prompt
 
-骨架仍用[編譯](prompt-compiler.md)的五段。Happy Wan 長片另依下列格式：
+故事、鎖定設計與鏡頭意圖照本包前段流程定好後，prompt 正文改用 `feis-happywan-prompt` skill 的模板、四步流程、自檢與範例來寫，不套[編譯](prompt-compiler.md)的五段。環境沒有該 skill 時，讀其 [SKILL.md](https://github.com/liangfeiiiii/feis-happywan-prompt/blob/be86db5/SKILL.md)。feis 依阿里雲原生 API 寫成，自稱提煉自釘釘官方指南（本包未能核實）。用在 Higgsfield 時照下列改寫：
 
-1. **概要**：一句定題材、片長、核心事件與結果。
-2. **素材綁定**：逐一寫每個素材取什麼、不取什麼（例：「只取人物外貌與服裝，不保留四宮格排版、分隔線與灰底」）。已能從素材看出的外貌不再重寫。Higgsfield 以 @ 標記（`@Image1`／`@Video1`／`@Audio1`），阿里雲原生 API 範例則寫 `Image 1`／`Video 1`；兩者都按各類型的送出順序編號，與實際陣列一致。
-3. **整體設定**：固定空間參照（門、窗、桌等實體位置，加人物初始位置與朝向），人物（年齡、外觀、聲線、語言、口音），光（先定光源方向與冷暖），聲音基調，排除項。
-4. **分段**：每段寫時間範圍、景別與運鏡（起點 → 怎麼動 → 停在哪）、事件與表演、聲音。Higgsfield 部落格建議最後一段剛好結束於所選片長（例：30秒片止於 30 秒）：提早結束，動作會被拉長；超出則動作融在一起或物體變形。
-
-以下是第三方整理（feis、EachLabs，稱出自阿里雲釘釘官方指南，本包未能核實），屬可選經驗法則，不是模型規格：
-
-- **時間碼**：一般用整數秒；只有硬切、交接或台詞卡點才用 0.1 秒。單段常見 4–6 秒，長短交替；段數由事件決定。
-- **聲音標記**：feis／EachLabs 用台詞「」、音效{ }、非語言聲音「<輕笑>」、畫面文字 " "；Runware、fal 與阿里雲範例則用一般引號 `說："…"`。不保證模型會把 { } 解讀為音效。同一份 prompt 只用一套，並看成片確認。不要沿用 Seedance 2.5 以 {} 標台詞的寫法，兩邊慣例相反。
-- **台詞定義**：說話人＋情緒強度＋意圖＋語速＋音量，再接台詞原文；內心獨白註明「嘴唇不動、不做嘴形同步」。
-- **台詞密度**：中文約≤10字／秒，文戲約4–6字／秒；英文約≤5詞／秒。超過就刪台詞或拉長該段，不加快語速硬塞。
-- **質感**：避免「8K、超寫實、照片級、毛孔清晰」，改寫具體光源、漫射光與霧面膚質。
-
-通用原則：
-
-- **排除項**：沒有 negative_prompt 欄位，排除寫在相關句旁或結尾（無字幕、無浮水印、無背景音樂）。不要開頭寫「不切鏡」，後面又安排切鏡。
-- **跨鏡空間**：正反打少用「畫面左右」，改用固定實體與朝向，見[參考與空間](references-and-spatial.md)。
+- **片長**：feis 的 `-1`（智慧時長、編輯必設）會被 Higgsfield CLI 拒絕，一律填 2–45 整數秒；要按聲音定長時，先量音長。
+- **畫幅**：Higgsfield 沒有 `adaptive`，改填 `auto` 或明確比例。
+- **素材標記**：feis 的 `@图1`／`@视频1` 改成 `@Image1`／`@Video1`／`@Audio1`，按各類型的送出順序編號。
+- **聲音符號**：feis 的台詞「」、音效{ } 只適用 Happy Wan；Seedance 2.5 以 {} 標台詞，兩邊慣例相反，不可整段搬用。
+- **片尾對齊**：Higgsfield 部落格建議最後一段剛好止於所選片長。提早結束，動作會被拉長；超出則動作融在一起或物體變形。
+- **參數**：feis 的「推荐生成参数」寫進合約 settings，再依上方〈合約與送出〉轉成 CLI 旗標。
 
 ## 編輯與延伸
 
