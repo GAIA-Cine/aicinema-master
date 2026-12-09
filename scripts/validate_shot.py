@@ -19,7 +19,13 @@ GATES = ('source', 'reference_identity', 'camera_and_blocking',
 MODELS = {
     'seedance_2_0': {'seconds': (4, 15), 'modes': ('std', 'fast'), 'images': 9, 'videos': 3, 'audio': 3},
     'seedance_2_5': {'seconds': (4, 30), 'modes': ('t2v', 'omni_reference'), 'images': 30, 'videos': 10, 'audio': 10},
+    # Higgsfield happy_wan／happy_wan_prime，2026-12-09 `higgsfield model get`；Prime 只差價格與速度。
+    'happy_wan': {'seconds': (2, 45), 'modes': ('generate',), 'images': 50, 'videos': 10, 'audio': 10},
 }
+MODELS['happy_wan_prime'] = MODELS['happy_wan']
+HAPPY_WAN = ('happy_wan', 'happy_wan_prime')
+# 合約欄位白名單；count 是合約中繼資料，CLI 送出時去掉。
+HAPPY_WAN_KEYS = {'model', 'mode', 'duration', 'resolution', 'aspect_ratio', 'generate_audio', 'count'}
 RATIOS = ('auto', '16:9', '9:16', '4:3', '3:4', '1:1', '21:9')
 ROLES = {'image': 'Image', 'start_image': 'Image', 'end_image': 'Image', 'video': 'Video', 'audio': 'Audio'}
 PLAN_KEYS = ('contract_version', 'shot_id', 'example_only', 'source', 'duration_seconds',
@@ -440,15 +446,20 @@ def validate(d, stage='plan', request=None, baseline=None, baseline_sha256=None)
         if not isinstance(d.get('blockout_duration_locked'), bool): err('blockout_duration_locked 必須為布林值')
         if d.get('blockout_duration_locked') and not close(d.get('blockout_duration_seconds'), duration): err('鎖定 blockout 片長與鏡頭不符')
         s = obj(d.get('settings'), 'settings')
+        model = s.get('model')
+        happy = model in HAPPY_WAN
         for k in ('model', 'mode', 'duration', 'resolution', 'aspect_ratio', 'bitrate_mode', 'generate_audio', 'count'):
-            if k not in s: err(f'settings.{k} 缺少')
+            if k not in s and not (happy and k == 'bitrate_mode'): err(f'settings.{k} 缺少')
         if not close(s.get('duration'), duration): err('生成參數與鏡頭片長不符')
         if type(s.get('count')) is not int or s.get('count') != 1: err('每份鏡頭合約只允許 count=1；A/B 使用獨立合約')
         if s.get('aspect_ratio') not in RATIOS: err('不支援的畫幅（依模型快照）')
-        if s.get('bitrate_mode') not in ('standard', 'high'): err('不支援的 bitrate_mode')
+        if happy:
+            extra = sorted(set(s) - HAPPY_WAN_KEYS)
+            if extra: err(f'Happy Wan 不接受 {"、".join(extra)}，請移除')
+            if type(s.get('duration')) is not int: err('Happy Wan duration 須為整數（schema 型別 integer）')
+        elif s.get('bitrate_mode') not in ('standard', 'high'): err('不支援的 bitrate_mode')
         if not isinstance(s.get('generate_audio'), bool): err('generate_audio 必須為布林值')
-        if s.get('resolution') not in ('480p', '720p', '1080p', '4k'): err('不支援的解析度')
-        model = s.get('model')
+        if s.get('resolution') not in ('480p', '720p', '1080p') + (() if happy else ('4k',)): err('不支援的解析度')
         spec = MODELS.get(model) if isinstance(model, str) else None
         if not spec: pending('未知模型：此 validator 不支援其提交審查，必須使用即時規格及人工適配')
         else:
@@ -486,6 +497,7 @@ def validate(d, stage='plan', request=None, baseline=None, baseline_sha256=None)
                 else:
                     durations[role].append(t)
                     if model == 'seedance_2_0' and not 2 <= t <= 15: err(f'{alias}: 2.0 參考影／聲需 2–15 秒')
+                    if happy and not 2 <= t <= 45: err(f'{alias}: Happy Wan 參考影／聲每段需 2–45 秒（阿里雲原生規格）')
         if len(set(ids)) != len(ids): note('同一素材重複使用：確認是否有意且不衝突')
         if role_counts['start_image'] > 1 or role_counts['end_image'] > 1: err('首格／尾格各最多一張')
         if spec:
@@ -496,6 +508,11 @@ def validate(d, stage='plan', request=None, baseline=None, baseline_sha256=None)
             if s.get('mode') == 'omni_reference' and not refs: err('omni_reference 缺參考素材')
             for k, values in durations.items():
                 if sum(values) > 30 + 1e-6: err(f'2.5 {k} 參考合計超過 30 秒')
+        if happy:
+            if (role_counts['start_image'] or role_counts['end_image']) and (role_counts['image'] or kind_counts['Video'] or kind_counts['Audio']):
+                err('Happy Wan 首尾格不可與參考素材並用；改用 Frames 或 References 其一')
+            for k, values in durations.items():
+                if sum(values) > 45 + 1e-6: err(f'Happy Wan {k} 參考合計超過 45 秒')
         camera = obj(d.get('camera'), 'camera')
         for domain, key in (('camera', 'authority'), ('blocking', 'blocking_authority'), ('duration', 'timing_authority')):
             authority = camera.get(key)

@@ -41,7 +41,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 | `source` | `screenplay_revision`、`scene`、`shot_boundary` 記劇本版本、場次、鏡頭邊界。字串非空不等於來源真實。 |
 | `duration_seconds` | 鏡頭提案長度。`blockout_duration_locked:true` 時，`blockout_duration_seconds` 必須等於已列影片時間主控的量測值及鏡頭長度。未量測不要寫成已鎖定。 |
 | `camera` | `authority`、`blocking_authority`、`timing_authority` 分別唯一主控 camera、blocking、duration；填有效 alias 或 `director`。`locked`、`cuts`、`framing` 明示取景。固定單鏡頭不可含切鏡。 |
-| `settings` | 記完整 model、mode、duration、resolution、aspect_ratio、bitrate_mode、generate_audio、count；每份合約只允許一個輸出。模型限制是程式內的規格快照，仍須另查實際工具 schema。2.5 一般完整生成明列 `draft:false`；2.0 不帶此欄。 |
+| `settings` | 記完整 model、mode、duration、resolution、aspect_ratio、bitrate_mode、generate_audio、count；每份合約只允許一個輸出。模型限制是程式內的規格快照，仍須另查實際工具 schema。2.5 一般完整生成明列 `draft:false`；2.0 不帶此欄。Happy Wan（`happy_wan`／`happy_wan_prime`，mode `generate`）不帶 `bitrate_mode` 與 `draft`，不支援 4k。 |
 | `references` | 依實際附件順序列 alias、role、asset_id、confirmed、confirmation_evidence、controls、excludes；submit 另填與真正上傳版本一致的 local_path 及 sha256。同類型從 `@Image1`、`@Video1`、`@Audio1` 起編號，首尾圖計入 image。影片／聲音記已量測秒數。主控領域不可同時出現在 excludes；狀態與證據欄位必須忠實記錄已取得的資料。 |
 | `required_entities`、`initial_state` | 列全重要實體與首格狀態；狀態鍵為 `entity.field`，恰一個點，值限有限 JSON 純量。無人物鏡頭也保留實際環境或物件實體。 |
 | `invariants` | 初始及每個節拍末均不可改變的狀態。 |

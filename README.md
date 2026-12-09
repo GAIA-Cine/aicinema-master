@@ -1,8 +1,8 @@
-# AICinema Master｜Seedance 電影工作台
+# AICinema Master｜Seedance／Happy Wan 電影工作台
 
-繁體中文（臺灣）AI 電影製作 skill：以導演判斷整合編劇、表演、電影語言、blocking／previz、參考圖解，以及 Seedance 2.0／2.5 的 prompt、送出與驗收。
+繁體中文（臺灣）AI 電影製作 skill：以導演判斷整合編劇、表演、電影語言、blocking／previz、參考圖解，以及 Seedance 2.0／2.5、Happy Wan 的 prompt、送出與驗收。
 
-A Traditional Chinese (Taiwan) agent skill for AI filmmaking: screenwriting, performance, film language, blocking/previz, reference diagrams, and Seedance 2.0/2.5 prompting, submission and QC, guided by directorial judgment.
+A Traditional Chinese (Taiwan) agent skill for AI filmmaking: screenwriting, performance, film language, blocking/previz, reference diagrams, and Seedance 2.0/2.5 and Happy Wan prompting, submission and QC, guided by directorial judgment.
 
 ## 內容｜Contents
 
