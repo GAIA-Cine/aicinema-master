@@ -102,5 +102,30 @@ class ShotTests(unittest.TestCase):
     def test_49_control_exclusion_overlap(self): self.d['references'][0]['excludes'].append('light'); self.reject()
     def test_50_no_story_boundary(self): self.d['source']['shot_boundary']=''; self.reject()
 
+    def happy_wan(self, model='happy_wan'):
+        for k in ('bitrate_mode', 'draft'): self.d['settings'].pop(k, None)
+        self.d['settings'].update(model=model, mode='generate')
+    def reject_with(self, text): self.assertTrue(any(text in e for e in self.errors()), self.errors())
+    def media(self, kind, n, seconds): return {'alias':f'@{kind.title()}{n}','role':kind,'asset_id':f'test-{kind}-{n}','controls':['appearance'],'excludes':[],'confirmed':False,'confirmation_evidence':'','duration_seconds':seconds}
+    def test_51_happy_wan_plan_pass(self):
+        for model in ('happy_wan', 'happy_wan_prime'):
+            with self.subTest(model=model): self.happy_wan(model); self.assertEqual(self.errors(), [])
+    def test_52_happy_wan_rejects_unsupported_settings(self):
+        cases = (('bitrate_mode', 'high', '不接受 bitrate_mode'), ('draft', False, '不接受 draft'), ('draft_job_id', None, '不接受 draft_job_id'),
+                 ('negative_prompt', '', '不接受 negative_prompt'), ('fps', 60, '不接受 fps'), ('resolution', '4k', '不支援的解析度'),
+                 ('mode', 'video_edit', '模式不屬於'), ('duration', 12.0000001, '須為整數'))
+        for key, value, text in cases:
+            with self.subTest(key=key): self.setUp(); self.happy_wan(); self.d['settings'][key] = value; self.reject_with(text)
+    def test_53_happy_wan_frames_exclude_references(self):
+        self.happy_wan(); self.d['references'].insert(0, {'alias':'@Image1','role':'start_image','asset_id':'test-frame','controls':['appearance'],'excludes':[],'confirmed':False,'confirmation_evidence':''})
+        for i, r in enumerate(x for x in self.d['references'] if x['role'] == 'image'): r['alias'] = f'@Image{i+2}'
+        self.reject_with('首尾格不可與參考素材並用')
+    def test_54_happy_wan_reference_seconds(self):
+        self.happy_wan(); self.d['references'].append(self.media('video', 2, 33.5)); self.reject_with('video 參考合計超過 45 秒')
+        self.d['references'][-1]['duration_seconds'] = 33; self.assertEqual(self.errors(), [])
+        self.d['references'] += [self.media('audio', 1, 30), self.media('audio', 2, 15)]; self.assertEqual(self.errors(), [])
+        self.d['references'][-1]['duration_seconds'] = 15.5; self.reject_with('audio 參考合計超過 45 秒')
+        self.d['references'][-1]['duration_seconds'] = 1.5; self.reject_with('每段需 2–45 秒')
+
 
 if __name__ == '__main__': unittest.main()

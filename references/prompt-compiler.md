@@ -29,6 +29,6 @@
 
 既有影片修改先定來源、修改區域／時間及應保留的部分。寫「起始 → 連續變化 → 穩定終態」，補必要接觸、遮擋、陰影與反射，避免重新導演未要求改動的全片。
 
-影片作動作參考與供應商 video_edit 是不同操作，不能承諾同等保真。模型、模式、duration、畫幅、解析度、碼率、音訊和 count 使用實際欄位，與正文分開；不新增 schema 沒有的 fps／negative_prompt。切換 2.0／2.5 時保留故事與鎖定設計，按[適配說明](seedance-higgsfield.md)查當前能力。
+影片作動作參考與供應商 video_edit 是不同操作，不能承諾同等保真。模型、模式、duration、畫幅、解析度、碼率、音訊和 count 使用實際欄位，與正文分開；不新增 schema 沒有的 fps／negative_prompt。切換 Seedance 2.0／2.5 或 Happy Wan 時保留故事與鎖定設計，按[Seedance 適配](seedance-higgsfield.md)或[Happy Wan 適配](happywan-higgsfield.md)查當前能力；聲音標記語法各模型不同，不可整段搬用。
 
 最後按時間讀一遍：是否能由首態經必要事件到末態？內容能被此景別讀到嗎？與真實 refs、前後鏡及有效要求是否一致？保留必要的因果與完成條件，精簡的是重複指令。

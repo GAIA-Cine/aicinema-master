@@ -1,12 +1,12 @@
 ---
 name: aicinema-master
 description: >-
-  以導演判斷整合編劇、表演、攝影、blocking／previz、參考圖解與 Seedance 2.0／2.5 的繁中製作技能。用於影片構思、劇本修稿、prompt、時長與需求審查、Higgsfield 已授權生成、看片及修復。依鏡頭目的與實際風險調整深度，適用敘事、廣告、紀實重現與風格化作品。
+  以導演判斷整合編劇、表演、攝影、blocking／previz、參考圖解與 Seedance 2.0／2.5、Happy Wan 的繁中製作技能。用於影片構思、劇本修稿、prompt、時長與需求審查、Higgsfield 已授權生成、看片及修復。依鏡頭目的與實際風險調整深度，適用敘事、廣告、紀實重現與風格化作品。
 ---
 
-# AICinema Master｜Seedance 電影工作台
+# AICinema Master｜Seedance／Happy Wan 電影工作台
 
-版本 3.3.0｜繁體中文（臺灣）｜2026-11-30。
+版本 3.4.0｜繁體中文（臺灣）｜2026-12-09。
 
 以**適應性、導演判斷力、可靠性**衡量工作：方案是否適合這部作品？選擇是否服務觀眾需要讀到的內容？結論與執行是否有依據？維持單一入口，按需讀模組；不把整包規則寫進 prompt。
 
@@ -55,7 +55,7 @@ description: >-
 | 景別、運鏡、可讀性、光色、聲音 | [電影語言](references/film-language.md) |
 | 素材權限、視角衝突、物件與空間 | [參考與空間](references/references-and-spatial.md) |
 | 說明圖、技術分鏡、前後對照 | [圖解方法](references/visual-explanation.md)；製圖時讀[格式](references/visual-board-format.md) |
-| 寫 prompt、改既有影片、切換模型 | [編譯](references/prompt-compiler.md)＋[Seedance／Higgsfield 適配](references/seedance-higgsfield.md) |
+| 寫 prompt、改既有影片、切換模型 | Seedance：[編譯](references/prompt-compiler.md)＋[適配](references/seedance-higgsfield.md)；Happy Wan：`feis-happywan-prompt` skill＋[Higgsfield 差異](references/happywan-higgsfield.md) |
 | 報價、送出、看片、失敗處理 | [執行與驗收](references/execution-and-qc.md) |
 | 確需結構化狀態／請求檢查 | [合約與 CLI](references/contract-format.md) |
 | 方法依據與限制 | [來源](references/sources.md) |
